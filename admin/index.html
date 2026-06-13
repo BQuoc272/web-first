@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Trạm Gear</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#050508;--bg2:#0e0e16;--bg3:#161622;
+  --accent:#7c3aed;--accent-light:#a78bfa;--accent-glow:#c4b5fd;
+  --border:rgba(124,58,237,0.2);--text:#e8e8f0;--muted:#6b7280;
+  --red:#ef4444;--green:#10b981;--yellow:#f59e0b;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* LOGIN */
+#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,rgba(124,58,237,0.08) 0%,transparent 70%);}
+.login-box{background:var(--bg2);border:1px solid var(--border);padding:3rem;width:100%;max-width:400px;text-align:center;}
+.login-box h1{font-size:24px;font-weight:800;margin-bottom:.4rem;}
+.login-box p{font-size:12px;color:var(--muted);margin-bottom:2rem;}
+.login-box input{width:100%;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:14px;margin-bottom:12px;outline:none;transition:border-color .2s;}
+.login-box input:focus{border-color:var(--accent);}
+.login-box button{width:100%;padding:13px;background:var(--accent);color:#fff;border:none;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.1em;transition:background .2s;}
+.login-box button:hover{background:#6d28d9;}
+.login-error{color:var(--red);font-size:12px;margin-top:8px;}
+
+/* LAYOUT */
+#admin-screen{display:none;min-height:100vh;}
+.admin-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.admin-logo{font-size:18px;font-weight:800;color:#fff;}
+.admin-logo span{color:var(--accent-light);}
+.admin-nav{display:flex;gap:8px;}
+.admin-nav button{padding:7px 16px;font-size:11px;font-weight:700;font-family:inherit;background:transparent;color:var(--muted);border:1px solid transparent;cursor:pointer;text-transform:uppercase;letter-spacing:.1em;transition:all .2s;}
+.admin-nav button.active,.admin-nav button:hover{color:var(--accent-glow);border-color:var(--border);}
+.logout-btn{padding:7px 16px;font-size:11px;font-weight:700;font-family:inherit;background:transparent;color:var(--red);border:1px solid rgba(239,68,68,0.2);cursor:pointer;text-transform:uppercase;letter-spacing:.1em;transition:all .2s;}
+.logout-btn:hover{background:rgba(239,68,68,0.1);}
+.admin-body{padding:2rem;max-width:1200px;margin:0 auto;}
+
+/* TABS */
+.tab-panel{display:none;}.tab-panel.active{display:block;}
+
+/* SECTION TITLE */
+.section-title{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:1.5rem;color:#fff;display:flex;align-items:center;gap:12px;}
+.badge-count{font-size:11px;font-weight:700;background:var(--accent);color:#fff;padding:2px 10px;border-radius:20px;letter-spacing:0;}
+
+/* FORM */
+.form-card{background:var(--bg2);border:1px solid var(--border);padding:2rem;margin-bottom:2rem;}
+.form-card h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.5rem;color:var(--accent-glow);}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);}
+.form-group input,.form-group select,.form-group textarea{background:var(--bg3);border:1px solid rgba(255,255,255,0.06);color:var(--text);font-family:inherit;font-size:13px;padding:10px 12px;outline:none;transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus{border-color:var(--accent);}
+.form-group select option{background:var(--bg2);}
+.form-actions{display:flex;gap:10px;margin-top:1.5rem;}
+.btn-save{padding:11px 28px;font-size:11px;font-weight:800;font-family:inherit;background:var(--accent);color:#fff;border:none;cursor:pointer;text-transform:uppercase;letter-spacing:.1em;transition:background .2s;}
+.btn-save:hover{background:#6d28d9;}
+.btn-cancel{padding:11px 24px;font-size:11px;font-weight:700;font-family:inherit;background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.08);cursor:pointer;text-transform:uppercase;letter-spacing:.1em;}
+.btn-cancel:hover{border-color:rgba(255,255,255,0.15);color:var(--text);}
+
+/* IMAGE UPLOAD */
+.img-upload-area{border:2px dashed var(--border);padding:1.5rem;text-align:center;cursor:pointer;transition:border-color .2s;position:relative;background:var(--bg3);}
+.img-upload-area:hover{border-color:var(--accent);}
+.img-upload-area input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.img-upload-area img{max-height:100px;max-width:100%;object-fit:contain;margin:0 auto;display:block;}
+.img-upload-label{font-size:11px;color:var(--muted);margin-top:8px;}
+.img-upload-progress{font-size:11px;color:var(--accent-glow);margin-top:6px;}
+
+/* PRODUCT LIST */
+.product-list{display:grid;gap:12px;}
+.product-row{background:var(--bg2);border:1px solid rgba(255,255,255,0.05);padding:1rem 1.5rem;display:grid;grid-template-columns:60px 1fr auto auto auto;align-items:center;gap:1rem;transition:border-color .2s;}
+.product-row:hover{border-color:var(--border);}
+.product-thumb{width:56px;height:56px;background:var(--bg3);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;flex-shrink:0;}
+.product-thumb img{width:100%;height:100%;object-fit:cover;}
+.product-info h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:2px;}
+.product-info p{font-size:11px;color:var(--muted);}
+.product-price-col{text-align:right;}
+.product-price-col .price{font-size:15px;font-weight:800;color:var(--accent-glow);}
+.product-price-col .old{font-size:11px;color:var(--muted);text-decoration:line-through;}
+.badge-pill{font-size:9px;font-weight:800;text-transform:uppercase;padding:3px 10px;letter-spacing:.1em;}
+.badge-hot{background:rgba(220,38,38,0.15);color:#fca5a5;border:1px solid rgba(220,38,38,0.3);}
+.badge-new{background:rgba(124,58,237,0.15);color:var(--accent-glow);border:1px solid var(--border);}
+.badge-sale{background:rgba(245,158,11,0.15);color:#fde047;border:1px solid rgba(245,158,11,0.3);}
+.product-actions{display:flex;gap:6px;}
+.btn-edit{padding:6px 14px;font-size:10px;font-weight:700;font-family:inherit;background:rgba(124,58,237,0.12);color:var(--accent-glow);border:1px solid var(--border);cursor:pointer;text-transform:uppercase;transition:all .2s;}
+.btn-edit:hover{background:rgba(124,58,237,0.25);}
+.btn-delete{padding:6px 14px;font-size:10px;font-weight:700;font-family:inherit;background:rgba(239,68,68,0.08);color:#fca5a5;border:1px solid rgba(239,68,68,0.2);cursor:pointer;text-transform:uppercase;transition:all .2s;}
+.btn-delete:hover{background:rgba(239,68,68,0.18);}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:999;background:var(--green);color:#fff;padding:12px 24px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast.error{background:var(--red);}
+
+/* SETTINGS */
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.settings-card{background:var(--bg2);border:1px solid var(--border);padding:1.5rem;}
+.settings-card h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent-glow);margin-bottom:1rem;}
+
+/* LOADING */
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.2);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;margin-right:8px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <h1>🔐 Admin Panel</h1>
+    <p>Trạm Gear — Quản trị nội dung</p>
+    <input type="password" id="pw-input" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter')doLogin()">
+    <button id="login-btn" onclick="doLogin()">Đăng nhập</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin-screen">
+  <div class="admin-header">
+    <div class="admin-logo">Trạm<span>Gear</span> <span style="font-size:11px;color:var(--muted);font-weight:400;margin-left:6px;">Admin Panel</span></div>
+    <div class="admin-nav">
+      <button class="active" onclick="switchTab('products',this)">🛒 Sản phẩm</button>
+      <button onclick="switchTab('settings',this)">⚙️ Cài đặt</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a href="/" target="_blank" style="padding:7px 16px;font-size:11px;font-weight:700;font-family:inherit;background:transparent;color:var(--accent-glow);border:1px solid var(--border);text-decoration:none;text-transform:uppercase;letter-spacing:.1em;">👁 Xem trang</a>
+      <button class="logout-btn" onclick="doLogout()">Đăng xuất</button>
+    </div>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- ══ PRODUCTS ══ -->
+    <div class="tab-panel active" id="tab-products">
+
+      <div class="form-card">
+        <h3 id="form-title">➕ Thêm sản phẩm mới</h3>
+        <input type="hidden" id="edit-id">
+        <div class="form-grid">
+          <div class="form-group" style="grid-column:span 2;">
+            <label>Tên sản phẩm *</label>
+            <input type="text" id="f-name" placeholder="VD: Logitech G Pro X Superlight 2">
+          </div>
+          <div class="form-group">
+            <label>Danh mục *</label>
+            <select id="f-cat">
+              <option value="mouse">🖱️ Chuột Gaming</option>
+              <option value="keyboard">⌨️ Bàn phím cơ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Badge</label>
+            <select id="f-badge">
+              <option value="none">Không có</option>
+              <option value="hot">🔥 Hot</option>
+              <option value="new">✦ New</option>
+              <option value="sale">↓ Sale</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Giá bán (VNĐ) *</label>
+            <input type="number" id="f-price" placeholder="1850000">
+          </div>
+          <div class="form-group">
+            <label>Giá gốc (để trống nếu không sale)</label>
+            <input type="number" id="f-oldprice" placeholder="2100000">
+          </div>
+          <div class="form-group" style="grid-column:span 2;">
+            <label>Mô tả ngắn</label>
+            <input type="text" id="f-sub" placeholder="VD: Wireless · 60g · HERO 25K · PAW3395">
+          </div>
+          <div class="form-group">
+            <label>Ảnh sản phẩm</label>
+            <div class="img-upload-area" id="img-drop-area">
+              <input type="file" accept="image/*" id="f-img" onchange="uploadImage(this)">
+              <div id="img-preview-wrap">
+                <div style="font-size:32px;margin-bottom:8px;">📸</div>
+                <div class="img-upload-label">Bấm để chọn ảnh — tự động upload lên server</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-save" id="save-btn" onclick="saveProduct()">💾 Lưu sản phẩm</button>
+          <button class="btn-cancel" onclick="resetForm()">Hủy</button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+        <div class="section-title" style="margin-bottom:0;">
+          Sản phẩm <span class="badge-count" id="product-count">0</span>
+        </div>
+        <select id="filter-cat" onchange="renderProducts()" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:7px 12px;font-family:inherit;font-size:12px;outline:none;">
+          <option value="all">Tất cả</option>
+          <option value="mouse">Chuột</option>
+          <option value="keyboard">Bàn phím</option>
+        </select>
+      </div>
+      <div class="product-list" id="product-list"><div style="text-align:center;padding:3rem;color:var(--muted);">Đang tải...</div></div>
+    </div>
+
+    <!-- ══ SETTINGS ══ -->
+    <div class="tab-panel" id="tab-settings">
+      <div class="section-title">Cài đặt chung</div>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h4>Thông tin liên hệ</h4>
+          <div class="form-group" style="margin-bottom:1rem;"><label>Số Zalo / Hotline</label><input type="text" id="s-zalo" placeholder="0989492314"></div>
+          <div class="form-group" style="margin-bottom:1rem;"><label>Link Facebook</label><input type="text" id="s-fb"></div>
+          <div class="form-group" style="margin-bottom:1rem;"><label>Link YouTube</label><input type="text" id="s-yt"></div>
+          <button class="btn-save" onclick="saveSettings()" style="margin-top:.5rem;">💾 Lưu</button>
+        </div>
+        <div class="settings-card">
+          <h4>Đổi mật khẩu admin</h4>
+          <div class="form-group" style="margin-bottom:1rem;"><label>Mật khẩu hiện tại</label><input type="password" id="s-pw-old"></div>
+          <div class="form-group" style="margin-bottom:1rem;"><label>Mật khẩu mới</label><input type="password" id="s-pw-new"></div>
+          <div class="form-group" style="margin-bottom:1rem;"><label>Nhập lại</label><input type="password" id="s-pw-confirm"></div>
+          <button class="btn-save" onclick="changePassword()" style="margin-top:.5rem;">🔐 Đổi mật khẩu</button>
+        </div>
+        <div class="settings-card">
+          <h4>Dữ liệu</h4>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:1rem;line-height:1.6;">Xuất toàn bộ sản phẩm ra JSON để backup.</p>
+          <button class="btn-save" onclick="exportData()">📤 Xuất JSON</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = ''; // same origin
+
+// ── UTILS ──
+function fmt(n){ return Number(n).toLocaleString('vi-VN')+'₫'; }
+function toast(msg, type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show '+(type||'');
+  setTimeout(()=>t.className='toast',2800);
+}
+function setLoading(btnId, loading){
+  const b=document.getElementById(btnId);
+  b.disabled=loading;
+  b.innerHTML=loading?'<span class="spinner"></span>Đang lưu...':b.dataset.label||b.innerHTML;
+}
+
+// ── AUTH ──
+async function doLogin(){
+  const pw=document.getElementById('pw-input').value;
+  document.getElementById('login-btn').disabled=true;
+  document.getElementById('login-btn').textContent='Đang kiểm tra...';
+  try {
+    const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+    if(r.ok){
+      sessionStorage.setItem('tg_auth','1');
+      document.getElementById('login-screen').style.display='none';
+      document.getElementById('admin-screen').style.display='block';
+      initAdmin();
+    } else {
+      document.getElementById('login-error').textContent='❌ Sai mật khẩu!';
+      document.getElementById('login-btn').disabled=false;
+      document.getElementById('login-btn').textContent='Đăng nhập';
+    }
+  } catch(e){
+    document.getElementById('login-error').textContent='❌ Không kết nối được server!';
+    document.getElementById('login-btn').disabled=false;
+    document.getElementById('login-btn').textContent='Đăng nhập';
+  }
+}
+function doLogout(){ sessionStorage.removeItem('tg_auth'); location.reload(); }
+
+// ── INIT ──
+async function initAdmin(){
+  await renderProducts();
+  await loadSettings();
+}
+if(sessionStorage.getItem('tg_auth')){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('admin-screen').style.display='block';
+  initAdmin();
+}
+
+// ── TABS ──
+function switchTab(tab, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── PRODUCTS ──
+let allProducts = [];
+let currentImgUrl = '';
+
+async function renderProducts(){
+  const res = await fetch('/api/products');
+  allProducts = await res.json();
+  const filter = document.getElementById('filter-cat').value;
+  const list = document.getElementById('product-list');
+  document.getElementById('product-count').textContent = allProducts.length;
+  const filtered = filter==='all' ? allProducts : allProducts.filter(p=>p.cat===filter);
+  if(!filtered.length){ list.innerHTML='<div style="text-align:center;padding:3rem;color:var(--muted);">Chưa có sản phẩm</div>'; return; }
+  list.innerHTML = filtered.map(p=>`
+    <div class="product-row">
+      <div class="product-thumb">
+        ${p.img?`<img src="${p.img}" alt="" onerror="this.style.display='none'">`:''}
+        ${!p.img?p.icon:''}
+      </div>
+      <div class="product-info">
+        <h4>${p.name}</h4>
+        <p>${p.sub||''} · ${p.cat==='mouse'?'Chuột':'Bàn phím'}</p>
+      </div>
+      <div class="product-price-col">
+        ${p.oldPrice?`<div class="old">${fmt(p.oldPrice)}</div>`:''}
+        <div class="price">${fmt(p.price)}</div>
+      </div>
+      <span class="badge-pill badge-${p.badge}">${p.badge==='hot'?'🔥 Hot':p.badge==='new'?'✦ New':p.badge==='sale'?'↓ Sale':''}</span>
+      <div class="product-actions">
+        <button class="btn-edit" onclick="editProduct('${p.id}')">✏️ Sửa</button>
+        <button class="btn-delete" onclick="deleteProduct('${p.id}')">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+async function uploadImage(input){
+  if(!input.files[0]) return;
+  const wrap = document.getElementById('img-preview-wrap');
+  wrap.innerHTML = '<div style="font-size:28px;">⏳</div><div class="img-upload-progress">Đang upload ảnh...</div>';
+  const form = new FormData();
+  form.append('image', input.files[0]);
+  try {
+    const r = await fetch('/api/upload',{method:'POST',body:form});
+    const d = await r.json();
+    if(d.ok){
+      currentImgUrl = d.url;
+      wrap.innerHTML = `<img src="${d.url}" style="max-height:100px;max-width:100%;object-fit:contain;margin:0 auto;display:block;"><div class="img-upload-label" style="margin-top:6px;">✅ Upload thành công · Bấm để đổi</div>`;
+    } else { wrap.innerHTML='<div style="color:var(--red);font-size:12px;">❌ Lỗi upload</div>'; }
+  } catch(e){ wrap.innerHTML='<div style="color:var(--red);font-size:12px;">❌ Không kết nối server</div>'; }
+}
+
+function resetForm(){
+  document.getElementById('form-title').textContent='➕ Thêm sản phẩm mới';
+  document.getElementById('edit-id').value='';
+  ['f-name','f-price','f-oldprice','f-sub'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-cat').value='mouse';
+  document.getElementById('f-badge').value='none';
+  currentImgUrl='';
+  document.getElementById('img-preview-wrap').innerHTML='<div style="font-size:32px;margin-bottom:8px;">📸</div><div class="img-upload-label">Bấm để chọn ảnh — tự động upload lên server</div>';
+}
+
+function editProduct(id){
+  const p=allProducts.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById('form-title').textContent='✏️ Chỉnh sửa: '+p.name;
+  document.getElementById('edit-id').value=id;
+  document.getElementById('f-name').value=p.name;
+  document.getElementById('f-cat').value=p.cat;
+  document.getElementById('f-badge').value=p.badge||'none';
+  document.getElementById('f-price').value=p.price;
+  document.getElementById('f-oldprice').value=p.oldPrice||'';
+  document.getElementById('f-sub').value=p.sub||'';
+  currentImgUrl=p.img||'';
+  if(p.img){
+    document.getElementById('img-preview-wrap').innerHTML=`<img src="${p.img}" style="max-height:100px;max-width:100%;object-fit:contain;margin:0 auto;display:block;"><div class="img-upload-label" style="margin-top:6px;">Bấm để đổi ảnh</div>`;
+  }
+  document.getElementById('product-form-card')?.scrollIntoView({behavior:'smooth'});
+  document.getElementById('f-name').focus();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function saveProduct(){
+  const name=document.getElementById('f-name').value.trim();
+  const price=parseInt(document.getElementById('f-price').value);
+  if(!name){toast('❌ Vui lòng nhập tên sản phẩm','error');return;}
+  if(!price){toast('❌ Vui lòng nhập giá bán','error');return;}
+  const editId=document.getElementById('edit-id').value;
+  const cat=document.getElementById('f-cat').value;
+  const payload={
+    cat, name,
+    sub:document.getElementById('f-sub').value.trim(),
+    price, oldPrice:parseInt(document.getElementById('f-oldprice').value)||null,
+    badge:document.getElementById('f-badge').value,
+    img:currentImgUrl,
+    icon:cat==='mouse'?'🖱️':'⌨️'
+  };
+  const btn=document.getElementById('save-btn');
+  btn.disabled=true; btn.textContent='Đang lưu...';
+  try {
+    let r;
+    if(editId){
+      r=await fetch(`/api/products/${editId}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    } else {
+      r=await fetch('/api/products',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    }
+    if(r.ok){
+      toast(editId?'✅ Đã cập nhật sản phẩm!':'✅ Đã thêm sản phẩm mới!');
+      resetForm(); await renderProducts();
+    } else { toast('❌ Lỗi lưu dữ liệu','error'); }
+  } catch(e){ toast('❌ Không kết nối server','error'); }
+  btn.disabled=false; btn.textContent='💾 Lưu sản phẩm';
+}
+
+async function deleteProduct(id){
+  if(!confirm('Xóa sản phẩm này?')) return;
+  await fetch(`/api/products/${id}`,{method:'DELETE'});
+  toast('🗑 Đã xóa!'); renderProducts();
+}
+
+// ── SETTINGS ──
+async function loadSettings(){
+  const r=await fetch('/api/settings');
+  const s=await r.json();
+  if(s.zalo) document.getElementById('s-zalo').value=s.zalo;
+  if(s.fb) document.getElementById('s-fb').value=s.fb;
+  if(s.yt) document.getElementById('s-yt').value=s.yt;
+}
+async function saveSettings(){
+  const s={zalo:document.getElementById('s-zalo').value,fb:document.getElementById('s-fb').value,yt:document.getElementById('s-yt').value};
+  await fetch('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)});
+  toast('✅ Đã lưu cài đặt!');
+}
+async function changePassword(){
+  const oldPw=document.getElementById('s-pw-old').value;
+  const newPw=document.getElementById('s-pw-new').value;
+  const cf=document.getElementById('s-pw-confirm').value;
+  if(newPw!==cf){toast('❌ Mật khẩu xác nhận không khớp','error');return;}
+  if(newPw.length<6){toast('❌ Mật khẩu mới ít nhất 6 ký tự','error');return;}
+  const r=await fetch('/api/change-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oldPassword:oldPw,newPassword:newPw})});
+  if(r.ok){ toast('✅ Đã đổi mật khẩu!'); ['s-pw-old','s-pw-new','s-pw-confirm'].forEach(id=>document.getElementById(id).value=''); }
+  else toast('❌ Mật khẩu hiện tại sai','error');
+}
+async function exportData(){
+  const r=await fetch('/api/products');
+  const data=await r.json();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='tramgear-products-'+new Date().toISOString().split('T')[0]+'.json'; a.click();
+}
+</script>
+</body>
+</html>

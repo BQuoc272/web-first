@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trạm Gear — Gaming Peripherals HCMC</title>
+<meta name="description" content="Chuột & bàn phím gaming chính hãng cho game thủ nghiêm túc. Trạm Gear — HCMC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,500;1,600&family=Inter:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+#zoomquilt-wrap {
+  width:100%; height:100vh; position:relative; overflow:hidden; background:#050508;
+}
+.zq-layer {
+  position:absolute; top:50%; left:50%; width:120%; height:120%;
+  background-size:cover; background-position:center; background-repeat:no-repeat;
+  will-change:transform,opacity; transform-origin:center center;
+}
+#zoomquilt-wrap::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at center, rgba(5,5,8,0) 30%, rgba(5,5,8,0.6) 75%, rgba(5,5,8,0.95) 100%);
+  z-index:3; pointer-events:none;
+}
+@keyframes heroPulse { 0%,100%{opacity:.3} 50%{opacity:.6} }
+#zq-glow {
+  position:absolute; top:50%; left:50%; width:60%; height:60%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(124,58,237,.10) 0%,transparent 70%);
+  z-index:2; pointer-events:none; animation:heroPulse 4s ease-in-out infinite;
+}
+</style>
+</head>
+<body class="grain">
+
+<div class="bg-visuals">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+<div class="bg-grid" id="grid"></div>
+<canvas id="particle-canvas" class="particles-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a class="logo magnetic hover-target" href="/">Trạm<span>Gear</span></a>
+  <ul class="nav-links">
+    <li><a href="/pages/chuot.html" class="magnetic hover-target">Chuột</a></li>
+    <li><a href="/pages/ban-phim.html" class="magnetic hover-target">Bàn phím</a></li>
+    <li><a href="/pages/deals.html" class="magnetic hover-target">Deals</a></li>
+    <li><a href="/pages/lien-he.html" class="magnetic hover-target">Liên hệ</a></li>
+  </ul>
+  <button class="nav-cta hover-target" id="cart-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Giỏ hàng
+    <span class="cart-badge hidden" id="cart-badge">0</span>
+  </button>
+</nav>
+
+<!-- ZOOMQUILT HERO -->
+<div id="zoomquilt-wrap">
+  <div id="zq-glow"></div>
+  <div style="position:absolute;bottom:0;left:0;padding:3rem;pointer-events:none;z-index:5;">
+    <div style="font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#6ee7b7;font-weight:700;margin-bottom:1rem;">Gaming Peripherals — HCMC</div>
+    <h1 style="font-size:clamp(3rem,7vw,5.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-0.03em;line-height:1;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,0.7);">TRẠM GEAR</h1>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2vw,1.4rem);color:#c4b5fd;margin-top:0.8rem;text-shadow:0 1px 10px rgba(0,0,0,0.5);">Gear đỉnh cao, chiến thắng không giới hạn</p>
+    <div style="display:flex;gap:12px;margin-top:1.8rem;pointer-events:all;">
+      <a class="btn-primary hover-target" href="/pages/chuot.html">Xem chuột gaming</a>
+      <a class="btn-ghost hover-target" href="/pages/ban-phim.html">Xem bàn phím cơ</a>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:20px;right:30px;z-index:5;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(124,58,237,0.3);font-weight:700;pointer-events:none;">scroll to explore ↓</div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <div style="display:flex;align-items:center;gap:3rem;padding:0 1.5rem;">
+      <span class="hover-target">Logitech</span><span class="hover-target">Zowie</span><span class="hover-target">Pulsar</span><span class="hover-target">Lamzu</span><span class="hover-target">Endgame Gear</span><span class="hover-target">Wooting</span><span class="hover-target">Keychron</span><span class="hover-target">Akko</span><span class="hover-target">Ducky</span><span class="hover-target">Mode</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:3rem;padding:0 1.5rem;">
+      <span class="hover-target">Logitech</span><span class="hover-target">Zowie</span><span class="hover-target">Pulsar</span><span class="hover-target">Lamzu</span><span class="hover-target">Endgame Gear</span><span class="hover-target">Wooting</span><span class="hover-target">Keychron</span><span class="hover-target">Akko</span><span class="hover-target">Ducky</span><span class="hover-target">Mode</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats scroll-reveal">
+  <div><div class="hero-stat-num"><span class="counter" data-target="12">0</span>+</div><div class="stat-label">Sản phẩm</div></div>
+  <div><div class="hero-stat-num"><span class="counter" data-target="100">0</span>+</div><div class="stat-label">Khách hàng</div></div>
+  <div><div class="hero-stat-num">5<span style="color:var(--accent-glow)">★</span></div><div class="stat-label">Đánh giá</div></div>
+</div>
+
+<!-- CHUỘT GAMING — dynamic từ admin -->
+<section class="section" id="mice">
+  <div class="parallax-text" style="bottom:20%;right:-5%;color:rgba(124,58,237,0.02);">Mouse</div>
+  <div class="section-header scroll-reveal">
+    <span class="section-number serif">/01</span>
+    <h2 class="section-title">Chuột Gaming</h2>
+    <a class="see-all hover-target" href="/pages/chuot.html">Xem tất cả →</a>
+  </div>
+  <div class="showcase-grid" id="grid-mouse"></div>
+</section>
+
+<!-- BÀN PHÍM CƠ — dynamic từ admin -->
+<section class="section" id="keyboards">
+  <div class="parallax-text" style="top:10%;left:-5%;color:rgba(124,58,237,0.02);">Keyboard</div>
+  <div class="section-header scroll-reveal">
+    <span class="section-number serif">/02</span>
+    <h2 class="section-title">Bàn Phím Cơ</h2>
+    <a class="see-all hover-target" href="/pages/ban-phim.html">Xem tất cả →</a>
+  </div>
+  <div class="showcase-grid" id="grid-keyboard"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="text-align:center;padding:8rem 2.5rem;">
+  <div class="parallax-text" style="top:10%;right:5%;color:rgba(255,255,255,0.01);">Connect</div>
+  <h2 class="scroll-reveal" style="font-size:clamp(2.5rem,7vw,5rem);font-weight:900;text-transform:uppercase;letter-spacing:-0.04em;line-height:1;margin-bottom:3rem;color:#fff;">
+    Tư vấn<br>Setup Gear<span class="serif" style="font-weight:300;color:rgba(255,255,255,0.1);"> ?</span>
+  </h2>
+  <a href="https://zalo.me/0989492314" target="_blank" class="scroll-reveal hover-target" style="font-size:clamp(1rem,3vw,2rem);font-weight:900;color:#fff;text-decoration:none;border-bottom:4px solid transparent;padding-bottom:4px;transition:border-color 0.3s;display:inline-block;" onmouseover="this.style.borderColor='var(--accent-neon)'" onmouseout="this.style.borderColor='transparent'">
+    Nhắn Zalo: 0989 492 314
+  </a>
+  <div class="scroll-reveal" style="margin-top:5rem;display:flex;justify-content:center;gap:3rem;opacity:0.25;font-size:9px;text-transform:uppercase;font-weight:700;letter-spacing:0.4em;">
+    <a href="https://www.facebook.com/Ba0Qu0c272/?locale=vi_VN" target="_blank" class="magnetic hover-target" style="color:#fff;text-decoration:none;">Facebook</a>
+    <a href="https://www.youtube.com/@bquoc27" target="_blank" class="magnetic hover-target" style="color:#fff;text-decoration:none;">YouTube</a>
+    <a href="https://zalo.me/0989492314" target="_blank" class="magnetic hover-target" style="color:#fff;text-decoration:none;">Zalo</a>
+  </div>
+</section>
+
+<footer>
+  <a class="footer-logo" href="/">Trạm<span>Gear</span></a>
+  <p>© 2026 Trạm Gear — Nguyen Do Bao Quoc, TP.HCM</p>
+  <span class="serif" style="font-style:italic;font-size:14px;color:rgba(255,255,255,0.15);">gear up, level up.</span>
+</footer>
+
+<!-- ═══ ZOOMQUILT ENGINE ═══ -->
+<script>
+(function(){
+  const wrap = document.getElementById('zoomquilt-wrap');
+  const IMAGES = ['/assets/images/zq-gamer.png','/assets/images/zq-desk.png','/assets/images/zq-keyboard.png','/assets/images/zq-mouse.png'];
+  const NUM = IMAGES.length;
+  let loadCount = 0, running = false;
+  IMAGES.forEach(src => { const i=new Image(); i.src=src; i.onload=i.onerror=()=>{ loadCount++; if(loadCount===NUM)startZoom(); }; });
+  const LAYER_COUNT=6; const layers=[];
+  for(let i=0;i<LAYER_COUNT;i++){
+    const d=document.createElement('div'); d.className='zq-layer';
+    wrap.insertBefore(d,wrap.firstChild); layers.push(d);
+  }
+  const ZOOM_SPEED=0.00008, MIN_SCALE=0.3, MAX_SCALE=8;
+  const SCALE_RANGE=Math.log(MAX_SCALE/MIN_SCALE);
+  let zoomOffset=0, lastTime=null;
+  function startZoom(){ running=true; requestAnimationFrame(animate); }
+  function animate(ts){
+    if(!running)return;
+    if(lastTime===null)lastTime=ts;
+    const dt=ts-lastTime; lastTime=ts;
+    zoomOffset=(zoomOffset+dt*ZOOM_SPEED)%1;
+    for(let i=0;i<LAYER_COUNT;i++){
+      const phase=(zoomOffset+i/LAYER_COUNT)%1;
+      const scale=MIN_SCALE*Math.exp(phase*SCALE_RANGE);
+      let alpha=phase<0.08?phase/0.08:phase>0.82?1-(phase-0.82)/0.18:1;
+      alpha=Math.max(0,Math.min(1,alpha));
+      const l=layers[i];
+      l.style.zIndex=LAYER_COUNT-Math.round(phase*LAYER_COUNT);
+      l.style.backgroundImage=`url(${IMAGES[i%NUM]})`;
+      l.style.opacity=alpha;
+      l.style.transform=`translate(-50%,-50%) scale(${scale})`;
+    }
+    requestAnimationFrame(animate);
+  }
+  setTimeout(()=>{ if(!running)startZoom(); },3000);
+})();
+</script>
+
+<!-- ═══ RENDER PRODUCTS FROM SERVER ═══ -->
+<script>
+const DEFAULT_PRODUCTS = [
+  {id:'gpx-sl2',cat:'mouse',name:'Logitech G Pro X Superlight 2',sub:'Wireless · 60g · HERO 25K · PAW3395',price:1850000,oldPrice:null,badge:'hot',img:'/assets/images/spl2.jpg',icon:'🖱️'},
+  {id:'zowie-ec2cw',cat:'mouse',name:'Zowie EC2-CW',sub:'Wireless · Ergonomic · 3370 · Esports',price:1750000,oldPrice:2100000,badge:'sale',img:'',icon:'🖱️'},
+  {id:'lamzu-atlmini',cat:'mouse',name:'Lamzu Atlantis Mini Pro',sub:'Wireless · 49g · PAW3395 · 4K Polling',price:1550000,oldPrice:null,badge:'new',img:'',icon:'🖱️'},
+  {id:'wooting-60he',cat:'keyboard',name:'Wooting 60HE+',sub:'60% · Analog Hall Effect · Rapid Trigger',price:3200000,oldPrice:null,badge:'hot',img:'',icon:'⌨️'},
+  {id:'keychron-q3max',cat:'keyboard',name:'Keychron Q3 Max',sub:'TKL · Wireless · Gasket Mount · Nhôm CNC',price:2850000,oldPrice:null,badge:'new',img:'',icon:'⌨️'},
+  {id:'akko-5075b',cat:'keyboard',name:'Akko 5075B Plus',sub:'75% · Wireless · Foam Modded Sẵn',price:950000,oldPrice:1200000,badge:'sale',img:'',icon:'⌨️'},
+];
+
+function fmtVND(n){ return Number(n).toLocaleString('vi-VN')+'₫'; }
+function badgeHTML(b){ return b==='hot'?'<span class="showcase-badge hot">🔥 Hot</span>':b==='new'?'<span class="showcase-badge new">✦ New</span>':b==='sale'?'<span class="showcase-badge sale">↓ Sale</span>':''; }
+
+function cardHTML(p, delay){
+  const imgContent = p.img
+    ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">`
+    : `<span class="showcase-emoji">${p.icon}</span>`;
+  const priceContent = p.oldPrice
+    ? `<span class="old-price">${fmtVND(p.oldPrice)}</span>${fmtVND(p.price)}`
+    : fmtVND(p.price);
+  return `
+    <div class="showcase-card scroll-reveal hover-target" style="${delay?'transition-delay:'+delay+'s':''}"
+         data-id="${p.id}" data-name="${p.name}" data-price="${p.price}" data-icon="${p.icon}">
+      ${badgeHTML(p.badge)}
+      <div class="showcase-image">${imgContent}</div>
+      <div class="showcase-info">
+        <div><div class="showcase-name">${p.name}</div><div class="showcase-sub">${p.sub||''}</div></div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="showcase-price">${priceContent}</div>
+          <button class="showcase-add add-btn" title="Thêm vào giỏ">+</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderGrids(products){
+  const mice = products.filter(p=>p.cat==='mouse');
+  const keyboards = products.filter(p=>p.cat==='keyboard');
+  const delays = [0,0.1,0.2,0.3];
+  document.getElementById('grid-mouse').innerHTML = mice.map((p,i)=>cardHTML(p,delays[i]||0)).join('');
+  document.getElementById('grid-keyboard').innerHTML = keyboards.map((p,i)=>cardHTML(p,delays[i]||0)).join('');
+  const obs = new IntersectionObserver(e=>e.forEach(en=>{ if(en.isIntersecting)en.target.classList.add('visible'); }),{threshold:0.1});
+  document.querySelectorAll('#grid-mouse .scroll-reveal,#grid-keyboard .scroll-reveal').forEach(el=>obs.observe(el));
+}
+
+// Thử fetch từ server, fallback về default nếu lỗi
+fetch('/api/products')
+  .then(r=>r.json())
+  .then(data=>{
+    renderGrids(data);
+    if (window.TramGearCart) TramGearCart.bindEvents();
+  })
+  .catch(()=>{
+    renderGrids(DEFAULT_PRODUCTS);
+    if (window.TramGearCart) TramGearCart.bindEvents();
+  });
+</script>
+
+<!-- ═══ INTERACTIONS ═══ -->
+<script>
+// Cursor animations and magnetic effects are now handled globally in js/cart.js
+const pCanvas=document.getElementById('particle-canvas'),pCtx=pCanvas.getContext('2d');
+function resP(){pCanvas.width=window.innerWidth;pCanvas.height=window.innerHeight;}
+window.addEventListener('resize',resP);resP();
+class Pt{constructor(){this.r();}r(){this.x=Math.random()*pCanvas.width;this.y=Math.random()*pCanvas.height;this.s=Math.random()*1.5;this.sx=Math.random()*0.4-0.2;this.sy=Math.random()*0.4-0.2;this.o=Math.random()*0.35;}u(){this.x+=this.sx;this.y+=this.sy;if(this.x<0||this.x>pCanvas.width||this.y<0||this.y>pCanvas.height)this.r();}d(){pCtx.fillStyle=`rgba(196,181,253,${this.o})`;pCtx.beginPath();pCtx.arc(this.x,this.y,this.s,0,Math.PI*2);pCtx.fill();}}
+const parts=[];for(let i=0;i<35;i++)parts.push(new Pt());
+function animP(){pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);parts.forEach(p=>{p.u();p.d();});requestAnimationFrame(animP);}animP();
+window.addEventListener('scroll',()=>{
+  const s=window.pageYOffset;
+  document.querySelectorAll('.parallax-text').forEach((t,i)=>{t.style.transform=`translateX(${s*0.12*(i%2===0?1:-1)}px)`;});
+});
+const obs2=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.scroll-reveal').forEach(el=>obs2.observe(el));
+const counters=document.querySelectorAll('.counter');
+const cObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const t=+en.target.dataset.target;let c=0;const inc=t/80;const up=()=>{if(c<t){c+=inc;en.target.textContent=Math.ceil(c);setTimeout(up,30);}else en.target.textContent=t;};up();cObs.unobserve(en.target);}});},{threshold:0.1});
+counters.forEach(c=>cObs.observe(c));
+</script>
+<script src="/js/cart.js"></script>
+</body>
+</html>

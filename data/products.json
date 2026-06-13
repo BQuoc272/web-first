@@ -1,0 +1,79 @@
+[
+  {
+    "id": "gpx-sl2",
+    "cat": "mouse",
+    "name": "Logitech G Pro X Superlight 2",
+    "sub": "Wireless · 60g · HERO 25K · PAW3395",
+    "price": 1850000,
+    "oldPrice": null,
+    "badge": "hot",
+    "img": "/assets/images/1781309389682-hnz8qrnaowf.jpg",
+    "icon": "🖱️"
+  },
+  {
+    "id": "zowie-ec2cw",
+    "cat": "mouse",
+    "name": "Zowie EC2-CW",
+    "sub": "Wireless · Ergonomic · 3370 · Esports",
+    "price": 1750000,
+    "oldPrice": 2100000,
+    "badge": "sale",
+    "img": "",
+    "icon": "🖱️"
+  },
+  {
+    "id": "lamzu-atlmini",
+    "cat": "mouse",
+    "name": "Lamzu Atlantis Mini Pro",
+    "sub": "Wireless · 49g · PAW3395 · 4K Polling",
+    "price": 1550000,
+    "oldPrice": null,
+    "badge": "new",
+    "img": "",
+    "icon": "🖱️"
+  },
+  {
+    "id": "wooting-60he",
+    "cat": "keyboard",
+    "name": "ccc",
+    "sub": "60% · Analog Hall Effect · Rapid Trigger",
+    "price": 3200000,
+    "oldPrice": null,
+    "badge": "hot",
+    "img": "/assets/images/1781249568902-fzfw2dlbxru.png",
+    "icon": "⌨️"
+  },
+  {
+    "id": "keychron-q3max",
+    "cat": "keyboard",
+    "name": "Keychron Q3 Max",
+    "sub": "TKL · Wireless · Gasket Mount · Nhôm CNC",
+    "price": 2850000,
+    "oldPrice": null,
+    "badge": "new",
+    "img": "",
+    "icon": "⌨️"
+  },
+  {
+    "id": "akko-5075b",
+    "cat": "keyboard",
+    "name": "Akko 5075B Plus",
+    "sub": "75% · Wireless · Foam Modded Sẵn",
+    "price": 950000,
+    "oldPrice": 1200000,
+    "badge": "sale",
+    "img": "",
+    "icon": "⌨️"
+  },
+  {
+    "id": "mqbmd36yumpq8q9ermr",
+    "cat": "keyboard",
+    "name": "xxx",
+    "sub": "",
+    "price": 2500000,
+    "oldPrice": 2100000,
+    "badge": "sale",
+    "img": "/assets/images/1781310608241-hxayr6tyy1h.jpg",
+    "icon": "⌨️"
+  }
+]
